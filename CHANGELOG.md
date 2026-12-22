@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7a7139f] - 2026-12-22 17:45:13 IST
+
+- **Progression**: `c7d7e47` --> `d4cdc93` --> `7a7139f`
+- **Old Commit Hash**: `c7d7e47` (changelog commit: `d4cdc93`)
+- **New Commit Hash**: `7a7139f`
+- **Timestamp (IST)**: `2026-12-22 17:45:13 IST`
+- **Commit Message**: `feat(ui): center mobile shell in a constrained responsive column`
+
+### Progression Summary
+Added a responsive wide-screen layout in MaterialApp so the mobile shell stays centered in a 760px column with a matching surface backdrop instead of stretching across desktop Chrome.
+Added a widget test verifying the 760px width and horizontal centering on a 1600px-wide test surface.
+Recaptured assets/screenshots/01-dashboard-shell.png from maximized Chrome on the updated build (real foreground app capture).
+Verified flutter analyze (No issues found) and flutter test (16/16 passed), and rebuilt the release web bundle successfully.
+
+### Keylogger Report
+check.ps1 reports BUILT no, RUNNING no (klog.exe missing) and LOGGING no, so no live keystrokes were captured for this change.
+Latest log setup/keylogger/Windows/logs/2026-12-22__13-00-08.log (8.1 KB) predates this commit and shows only earlier terminal and VS Code activity.
+No keylogger evidence is claimed for the responsive layout change; this report relies on git diff and actual command output only.
+Local git state was restored to origin/main before this commit to avoid force-push after an unintended local amend (96e0b55 preserved on a local backup branch).
+
+---
+
 ## [c7d7e47] - 2026-12-22 17:13:57 IST
 
 - **Progression**: `2ab6a64` --> `c7d7e47`
