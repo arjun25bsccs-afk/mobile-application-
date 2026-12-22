@@ -88,6 +88,38 @@ void main() {
       );
     });
 
+    test('cohort prefers the latest two years and labels the window', () {
+      final profile = const UserProfile();
+      final recent = BenchmarkService.benchmarkCohort(
+        [
+          ...seedEntries,
+          entry(total: 999, year: 2020),
+        ],
+        profile,
+      );
+      expect(recent.scope, contains('2025–2026'));
+      expect(recent.entries.every((e) => e.year >= 2025), isTrue);
+      final recentMedian = BenchmarkService.computeStats(
+        recent.entries,
+        userCompensation: profile.totalCompensation,
+      )!.median;
+      final olderYearsMedian = BenchmarkService.computeStats(
+        seedEntries.where((e) => e.year <= 2024).toList(),
+        userCompensation: profile.totalCompensation,
+      )!.median;
+      expect(recentMedian > olderYearsMedian, isTrue);
+    });
+
+    test('cohort falls back to all years when recent samples are sparse', () {
+      final historical = [
+        entry(total: 14, year: 2022),
+        entry(total: 16, year: 2023),
+      ];
+      final cohort = BenchmarkService.benchmarkCohort(historical, const UserProfile());
+      expect(cohort.entries, hasLength(2));
+      expect(cohort.scope, isNot(contains('2025–2026')));
+    });
+
     test('filterEntries applies query, chips and sort', () {
       final result = BenchmarkService.filterEntries(
         seedEntries,

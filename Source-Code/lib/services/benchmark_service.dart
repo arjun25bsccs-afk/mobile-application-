@@ -63,13 +63,26 @@ class BenchmarkService {
     );
   }
 
-  /// Selects the most specific cohort with enough samples, then relaxes filters
-  /// so every role/city combination still yields a meaningful benchmark.
+  /// Selects the most specific recent-year cohort with enough samples, then
+  /// relaxes filters (and finally the year window) so every role/city
+  /// combination still yields a meaningful current-market benchmark.
   static ({List<CompensationEntry> entries, String scope}) benchmarkCohort(
     List<CompensationEntry> all,
     UserProfile profile,
   ) {
     final band = profile.experienceBandLabel;
+    final latestYear = all.fold<int>(
+      0,
+      (latest, entry) => entry.year > latest ? entry.year : latest,
+    );
+    const recentYears = 2;
+    List<CompensationEntry> recent(List<CompensationEntry> list) => list
+        .where((e) => e.year > latestYear - recentYears)
+        .toList();
+    final yearLabel = latestYear == 0
+        ? ''
+        : ' · ${latestYear - recentYears + 1}–$latestYear';
+
     final byRole = all.where((e) => e.role == profile.role).toList();
     final byRoleBand =
         byRole.where((e) => e.experienceBandLabel == band).toList();
@@ -79,10 +92,33 @@ class BenchmarkService {
         .where((e) => e.companySize == profile.companySize)
         .toList();
 
-    if (exact.length >= 5) {
+    final recentExact = recent(exact);
+    if (recentExact.length >= 3) {
       return (
-        entries: exact,
-        scope: '${profile.role} · $band · ${profile.city} · ${profile.companySize.shortLabel}',
+        entries: recentExact,
+        scope:
+            '${profile.role} · $band · ${profile.city} · ${profile.companySize.shortLabel}$yearLabel',
+      );
+    }
+    final recentCity = recent(byRoleBandCity);
+    if (recentCity.length >= 3) {
+      return (
+        entries: recentCity,
+        scope: '${profile.role} · $band · ${profile.city}$yearLabel',
+      );
+    }
+    final recentBand = recent(byRoleBand);
+    if (recentBand.length >= 3) {
+      return (
+        entries: recentBand,
+        scope: '${profile.role} · $band · all cities$yearLabel',
+      );
+    }
+    final recentRole = recent(byRole);
+    if (recentRole.length >= 3) {
+      return (
+        entries: recentRole,
+        scope: '${profile.role} · all experience levels$yearLabel',
       );
     }
     if (byRoleBandCity.length >= 4) {
