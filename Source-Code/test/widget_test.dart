@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:career_specific_applications/app.dart';
@@ -59,6 +60,20 @@ void main() {
     expect(find.textContaining('Thank you! Your anonymous report'), findsOneWidget);
     expect(controller.userSubmissions.length, 1);
     expect(controller.allEntries.length, 81);
+  });
+
+  testWidgets('wide screens keep the mobile shell in a centered column', (tester) async {
+    tester.view.physicalSize = const Size(1600, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final controller = await createController();
+    await tester.pumpWidget(CareerSpecificApplicationsApp(controller: controller));
+    await tester.pumpAndSettle();
+
+    final scaffoldWidth = tester.getSize(find.byType(Scaffold)).width;
+    expect(scaffoldWidth, 760);
+    expect(tester.getCenter(find.byType(Scaffold)).dx, 800);
   });
 
   testWidgets('settings screen toggles theme mode', (tester) async {

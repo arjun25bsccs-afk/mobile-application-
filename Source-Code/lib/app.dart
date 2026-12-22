@@ -31,6 +31,18 @@ class CareerSpecificApplicationsApp extends StatelessWidget {
             darkTheme: darkTheme,
             themeMode: themeMode,
             home: const HomeShell(),
+            builder: (context, child) {
+              final scheme = Theme.of(context).colorScheme;
+              return ColoredBox(
+                color: scheme.surface,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 760),
+                    child: child ?? const SizedBox.shrink(),
+                  ),
+                ),
+              );
+            },
           );
         },
       ),
