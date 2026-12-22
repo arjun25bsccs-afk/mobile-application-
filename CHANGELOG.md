@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ab4ef54] - 2026-12-22 18:23:21 IST
+
+- **Progression**: `7a7139f` --> `3a77d65` --> `ab4ef54`
+- **Old Commit Hash**: `7a7139f` (changelog commit: `3a77d65`)
+- **New Commit Hash**: `ab4ef54`
+- **Timestamp (IST)**: `2026-12-22 18:23:21 IST`
+- **Commit Message**: `feat(benchmark): weight recent cohort and label year window`
+
+### Progression Summary
+benchmarkCohort now prefers recent two-year samples (2025-2026) before relaxing role, city, experience-band and company-size filters, and labels the active year window in the scope.
+Falls back to all years when recent samples are sparse so every role and city still returns a meaningful current-market benchmark.
+Added two unit tests for recency preference and sparse-year fallback; flutter analyze reports no issues and all 18 tests pass.
+
+### Keylogger Report
+check.ps1 reports BUILT no, RUNNING no (klog.exe missing) and LOGGING no, so no live keystrokes were captured for this change.
+Latest log setup/keylogger/Windows/logs/2026-12-22__13-00-08.log (8.1 KB) predates this commit and reflects only earlier terminal and VS Code activity.
+No keylogger evidence is claimed; this report relies on git diff and actual command output only.
+
+---
+
 ## [7a7139f] - 2026-12-22 17:45:13 IST
 
 - **Progression**: `c7d7e47` --> `d4cdc93` --> `7a7139f`
