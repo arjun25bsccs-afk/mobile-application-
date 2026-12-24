@@ -36,10 +36,6 @@ The application provides salary benchmarking, career insights, and salary negoti
 
 ##  Application Modules
 
-- Splash Screen
-- Login & Registration
-- Home Dashboard
-- User Profile
 - Career / Job Role Selection
 - Salary Details
 - Salary Comparison
